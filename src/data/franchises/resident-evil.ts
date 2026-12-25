@@ -17,6 +17,7 @@ export const residentEvil: Franchise = {
     nonCanonDescription: "The Milla Jovovich film series, the 2021 reboot, and the Netflix series — a separate continuity from the games.",
   },
   collections: [
+    { slug: "alternate", label: "Alternate & Multiplayer", description: "Spin-offs and experimental stories outside the confirmed game and CGI timeline." },
     { slug: "mainline", label: "Mainline Games", description: "The core numbered entries and remakes — the essential story." },
     { slug: "revelations", label: "Revelations Series", description: "Resident Evil Revelations and Revelations 2 — canon side stories." },
     { slug: "outbreak", label: "Outbreak Series", description: "Resident Evil Outbreak and Outbreak File #2 — canon multiplayer side stories." },
@@ -24,6 +25,12 @@ export const residentEvil: Franchise = {
     { slug: "cgi-movies", label: "CGI Movies", description: "Degeneration, Damnation, Vendetta, Infinite Darkness, and Death Island — canon to the game universe." },
     { slug: "milla-universe", label: "Milla Jovovich Films", description: "The original 2002-2016 live-action series — not canon to the games." },
     { slug: "live-action-reboot", label: "Live-Action Reboot & TV", description: "The 2021 and 2026 reboots and the Netflix series (2022) — not canon to the games." },
+  ],
+  timelines: [
+    { slug: "main", label: "Game & CGI continuity" },
+    { slug: "milla", label: "Milla Jovovich films", collections: ["milla-universe"] },
+    { slug: "live", label: "Separate live-action adaptations", collections: ["live-action-reboot"], order: "release" },
+    { slug: "alternate", label: "Alternate and multiplayer spin-offs", collections: ["alternate"], order: "release" },
   ],
   titles: [
     // --- Mainline Games ---
@@ -53,13 +60,13 @@ export const residentEvil: Franchise = {
 
     // --- Side Stories ---
     { id: "resident-evil-survivor-2000", name: "Resident Evil Survivor", year: 2000, type: "game", tier: "optional", runtimeMinutes: 180, releaseOrder: 4.5, chronoOrder: 5.5, collection: "side-stories", note: "Minor canon rail-shooter/on-rails spin-off." },
-    { id: "resident-evil-dead-aim-2003", name: "Resident Evil Dead Aim", year: 2003, type: "game", tier: "optional", runtimeMinutes: 240, releaseOrder: 6.7, chronoOrder: 7.5, collection: "side-stories", note: "Minor canon on-rails/action-hybrid spin-off." },
-    { id: "resident-evil-umbrella-chronicles-2007", name: "Resident Evil: The Umbrella Chronicles", year: 2007, type: "game", tier: "optional", runtimeMinutes: 300, releaseOrder: 7.5, chronoOrder: 5.7, collection: "side-stories", note: "Rail-shooter retelling key events from the earlier mainline games." },
-    { id: "resident-evil-darkside-chronicles-2009", name: "Resident Evil: The Darkside Chronicles", year: 2009, type: "game", tier: "optional", runtimeMinutes: 300, releaseOrder: 8.5, chronoOrder: 5.8, collection: "side-stories", note: "Rail-shooter retelling RE2 and CODE: Veronica's events from Leon and Claire's perspectives." },
+    { id: "resident-evil-dead-aim-2003", name: "Resident Evil Dead Aim", year: 2003, type: "game", tier: "optional", runtimeMinutes: 240, releaseOrder: 6.7, chronoOrder: 5.9, collection: "side-stories", note: "Minor canon on-rails/action-hybrid spin-off." },
+    { id: "resident-evil-umbrella-chronicles-2007", name: "Resident Evil: The Umbrella Chronicles", year: 2007, type: "game", tier: "optional", runtimeMinutes: 300, releaseOrder: 7.5, chronoOrder: 5.95, collection: "side-stories", note: "Retells earlier outbreaks; the new Umbrella’s End scenario is set in 2003, before Resident Evil 4." },
+    { id: "resident-evil-darkside-chronicles-2009", name: "Resident Evil: The Darkside Chronicles", year: 2009, type: "game", tier: "optional", runtimeMinutes: 300, releaseOrder: 8.5, chronoOrder: 5.6, collection: "side-stories", note: "Retells RE2 and Code: Veronica; the new Operation Javier scenario takes place in 2002." },
 
     // --- CGI Movies (canon) ---
     { id: "re-degeneration-2008", name: "Resident Evil: Degeneration", year: 2008, type: "movie", tier: "recommended", runtimeMinutes: 97, releaseOrder: 7.6, chronoOrder: 6.5, collection: "cgi-movies", note: "Canon to the game universe — best watched after Resident Evil 4." },
-    { id: "re-damnation-2012", name: "Resident Evil: Damnation", year: 2012, type: "movie", tier: "recommended", runtimeMinutes: 100, releaseOrder: 10.5, chronoOrder: 8.5, collection: "cgi-movies", note: "Canon to the game universe — best watched after Resident Evil 5." },
+    { id: "re-damnation-2012", name: "Resident Evil: Damnation", year: 2012, type: "movie", tier: "recommended", runtimeMinutes: 100, releaseOrder: 10.5, chronoOrder: 8.7, collection: "cgi-movies", note: "Canon to the game universe — best watched after Resident Evil 5." },
     { id: "re-vendetta-2017", name: "Resident Evil: Vendetta", year: 2017, type: "movie", tier: "recommended", runtimeMinutes: 97, releaseOrder: 12.5, chronoOrder: 10.5, collection: "cgi-movies", note: "Canon to the game universe — best watched after Resident Evil 6." },
     { id: "re-infinite-darkness-2021", name: "Resident Evil: Infinite Darkness", year: 2021, type: "show", tier: "recommended", runtimeMinutes: 104, releaseOrder: 15.4, chronoOrder: 6.6, collection: "cgi-movies", seasons: [{ label: "Season 1", year: 2021, episodes: 4 }], note: "Canon CGI miniseries set in 2006, shortly after Degeneration." },
     { id: "re-death-island-2023", name: "Resident Evil: Death Island", year: 2023, type: "movie", tier: "recommended", runtimeMinutes: 100, releaseOrder: 16.5, chronoOrder: 10.6, collection: "cgi-movies", note: "The game-canon CGI film takes place in 2015, after Vendetta and before Resident Evil 7." },
@@ -76,14 +83,14 @@ export const residentEvil: Franchise = {
     { id: "re-welcome-to-raccoon-city-2021", name: "Resident Evil: Welcome to Raccoon City", year: 2021, type: "movie", tier: "optional", runtimeMinutes: 107, releaseOrder: 106, chronoOrder: 106, collection: "live-action-reboot", nonCanon: true, note: "Not canon to the games — a separate reboot attempt more faithful in tone to RE1/RE2, but its own continuity." },
     { id: "re-zach-cregger-2026", name: "Resident Evil", year: 2026, type: "movie", tier: "optional", runtimeMinutes: 90, releaseOrder: 108, chronoOrder: 108, nonCanon: true, note: "Zach Cregger’s standalone adaptation follows a medical courier caught in an outbreak. It opened September 18, 2026.", collection: "live-action-reboot" },
     { id: "re-netflix-2022", name: "Resident Evil", year: 2022, type: "show", tier: "optional", runtimeMinutes: 400, releaseOrder: 107, chronoOrder: 107, collection: "live-action-reboot", nonCanon: true, seasons: [{ label: "Season 1", year: 2022, episodes: 8 }], note: "Not canon to the games — Netflix series, cancelled after one season." },
-    { id: "re-survivor-2", name: "Resident Evil Survivor 2 – Code: Veronica", year: 2001, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Arcade rail shooter inspired by Code: Veronica.", chronoOrder: 90, collection: "side-stories" },
-    { id: "re-gaiden", name: "Resident Evil Gaiden", year: 2001, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Game Boy Color spin-off following Leon and Barry aboard a cruise ship.", chronoOrder: 90, collection: "side-stories" },
-    { id: "re-operation-raccoon-city", name: "Resident Evil: Operation Raccoon City", year: 2012, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Squad-based alternate retelling of the Raccoon City outbreak.", chronoOrder: 90, collection: "side-stories" },
-    { id: "re-umbrella-corps", name: "Umbrella Corps", year: 2016, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Multiplayer-focused spin-off about mercenaries exploring biohazard sites.", chronoOrder: 90, collection: "side-stories" },
-    { id: "re-resistance", name: "Resident Evil Resistance", year: 2020, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Asymmetric multiplayer spin-off bundled with the Resident Evil 3 remake.", chronoOrder: 90, collection: "side-stories" },
-    { id: "re-reverse", name: "Resident Evil Re:Verse", year: 2022, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Multiplayer anniversary game; its online service has shut down.", chronoOrder: 90, collection: "side-stories" },
-    { id: "re-survival-unit", name: "Resident Evil Survival Unit", year: 2025, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Mobile strategy spin-off featuring characters from across the franchise.", chronoOrder: 90, collection: "side-stories" },
-    { id: "re-4d-executer", name: "Biohazard 4D-Executer", year: 2000, type: "short", tier: "extended", runtimeMinutes: 20, releaseOrder: 30, note: "Japan-only CGI attraction short about an Umbrella team in Raccoon City.", chronoOrder: 90, collection: "side-stories" },
+    { id: "re-survivor-2", name: "Resident Evil Survivor 2 – Code: Veronica", year: 2001, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Arcade rail shooter inspired by Code: Veronica.", chronoOrder: 90, collection: "alternate", timeline: "alternate", nonCanon: true },
+    { id: "re-gaiden", name: "Resident Evil Gaiden", year: 2001, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Game Boy Color spin-off following Leon and Barry aboard a cruise ship.", chronoOrder: 90, collection: "alternate", timeline: "alternate", nonCanon: true },
+    { id: "re-operation-raccoon-city", name: "Resident Evil: Operation Raccoon City", year: 2012, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Squad-based alternate retelling of the Raccoon City outbreak.", chronoOrder: 90, collection: "alternate", timeline: "alternate", nonCanon: true },
+    { id: "re-umbrella-corps", name: "Umbrella Corps", year: 2016, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Multiplayer spin-off framed around post-Umbrella mercenary operations. Its scenario starts in 2015.", chronoOrder: 10.75, collection: "side-stories" },
+    { id: "re-resistance", name: "Resident Evil Resistance", year: 2020, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Asymmetric multiplayer spin-off bundled with the Resident Evil 3 remake.", chronoOrder: 90, collection: "alternate", timeline: "alternate", nonCanon: true },
+    { id: "re-reverse", name: "Resident Evil Re:Verse", year: 2022, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Multiplayer anniversary game; its online service has shut down.", chronoOrder: 90, collection: "alternate", timeline: "alternate", nonCanon: true },
+    { id: "re-survival-unit", name: "Resident Evil Survival Unit", year: 2025, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Mobile strategy spin-off featuring characters from across the franchise.", chronoOrder: 90, collection: "alternate", timeline: "alternate", nonCanon: true },
+    { id: "re-4d-executer", name: "Biohazard 4D-Executer", year: 2000, type: "short", tier: "extended", runtimeMinutes: 20, releaseOrder: 30, note: "Japan-only CGI attraction short about an Umbrella team in Raccoon City.", chronoOrder: 90, collection: "alternate", timeline: "alternate", nonCanon: true },
     { id: "re-code-veronica-remake", name: "Resident Evil Veronica", year: 2027, type: "game", tier: "optional", runtimeMinutes: 0, releaseOrder: 109, note: "Upcoming remake of Code: Veronica, scheduled for fall 2027. It revisits Claire and Chris Redfield’s story.", chronoOrder: 5.1, collection: "mainline" },
   ],
 };

@@ -10,6 +10,14 @@ export const terminator: Franchise = {
     "James Cameron's original two films are the one continuity everyone agrees on. After that, the series forks: Rise of the Machines/Salvation, The Sarah Connor Chronicles, Genisys, and Dark Fate all continue directly from Terminator 2 but ignore each other — plus a standalone anime, Terminator Zero, running on its own separate branch entirely.",
   hasChronoOrder: true,
   defaultEasyOrder: "release",
+  timelines: [
+    { slug: "main", label: "The original films" },
+    { slug: "dark-fate", label: "Dark Fate branch", titleIds: ["terminator-dark-fate"] },
+    { slug: "rise", label: "Rise of the Machines & Salvation", titleIds: ["terminator-3", "terminator-salvation"] },
+    { slug: "sarah", label: "The Sarah Connor Chronicles branch", titleIds: ["sarah-connor-chronicles-s1", "sarah-connor-chronicles-s2"] },
+    { slug: "genisys", label: "Genisys — reboot", titleIds: ["terminator-genisys"] },
+    { slug: "zero", label: "Terminator Zero — separate branch", titleIds: ["terminator-zero"] },
+  ],
   titles: [
     { id: "the-terminator", name: "The Terminator", year: 1984, type: "movie", tier: "essential", runtimeMinutes: 108, releaseOrder: 1, chronoOrder: 1, note: "Introduces Skynet, Sarah Connor, Kyle Reese, and the future war — the one film every branch of this franchise agrees on." },
     { id: "terminator-2", name: "Terminator 2: Judgment Day", year: 1991, type: "movie", tier: "essential", runtimeMinutes: 137, releaseOrder: 2, chronoOrder: 2, note: "Widely regarded as one of the greatest action films ever made — and the point where the timeline forks into several incompatible continuities. Everything after this splits into its own branch." },

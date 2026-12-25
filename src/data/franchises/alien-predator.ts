@@ -16,6 +16,12 @@ export const alienPredator: Franchise = {
     { slug: "crossover", label: "AVP Crossover", description: "The Alien vs. Predator films — treated by most fans as a separate, non-canon continuity." },
   ],
   collectionsDisplay: "buttons",
+  timelines: [
+    { slug: "alien", label: "Alien timeline", collections: ["alien"] },
+    { slug: "predator", label: "Predator timeline", collections: ["predator"] },
+    { slug: "crossover", label: "Alien vs. Predator crossover", collections: ["crossover"] },
+    { slug: "upcoming", label: "Upcoming — timeline unconfirmed", order: "release" },
+  ],
   titles: [
     { id: "alien", name: "Alien", year: 1979, type: "movie", tier: "essential", runtimeMinutes: 117, releaseOrder: 1, chronoOrder: 12, collection: "alien", note: "One of the greatest sci-fi horror films ever made — introduces the Xenomorph. Set in 2122." },
     { id: "aliens", name: "Aliens", year: 1986, type: "movie", tier: "essential", runtimeMinutes: 137, releaseOrder: 2, chronoOrder: 14, collection: "alien", note: "Widely considered the best sequel and one of the greatest action films ever made. Set in 2179." },
@@ -34,6 +40,6 @@ export const alienPredator: Franchise = {
     { id: "predator-killer-of-killers", name: "Predator: Killer of Killers", year: 2025, type: "movie", tier: "recommended", runtimeMinutes: 85, releaseOrder: 15, chronoOrder: 2, collection: "predator", note: "An animated anthology spanning multiple historical eras — Viking Age, feudal Japan, and WWII." },
     { id: "alien-earth-s1", name: "Alien: Earth (Season 1)", year: 2025, type: "show", tier: "essential", runtimeMinutes: 420, releaseOrder: 15.5, chronoOrder: 11.5, seasons: [{ label: "Season 1", year: 2025, episodes: 8 }], note: "A deep-space research vessel crashes on Earth in 2120, two years before the Nostromo encounters the Xenomorph.", collection: "alien" },
     { id: "predator-badlands", name: "Predator: Badlands", year: 2025, type: "movie", tier: "recommended", runtimeMinutes: 107, releaseOrder: 16, chronoOrder: 17, collection: "predator", note: "A young Yautja and a Weyland-Yutani synthetic strike an alliance on a hostile world. The story takes place in the far future." },
-    { id: "alien-earth-s2", name: "Alien: Earth (Season 2)", year: 2027, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 18, chronoOrder: 11.6, collection: "alien", seasons: [{ label: "Season 2", year: 2027 }], note: "Renewed FX series. The expected 2027 release has no confirmed premiere date." },
+    { id: "alien-earth-s2", name: "Alien: Earth (Season 2)", year: 2027, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 18, chronoOrder: 11.6, collection: "alien", seasons: [{ label: "Season 2", year: 2027 }], note: "Renewed FX series. The expected 2027 release has no confirmed premiere date.", timeline: "upcoming" },
   ],
 };

@@ -33,11 +33,11 @@ export default function AboutPage() {
           (essential order — only what you need), <strong className="text-text">🔵 Geek</strong>{" "}
           (release order — the way fans experienced it), and{" "}
           <strong className="text-text">🟣 Lore Master</strong> (chronological order — the story
-          timeline). Progress tracking runs entirely in your browser via localStorage — no account,
+          timeline, grouped by continuity where applicable). Progress tracking runs entirely in your browser via localStorage — no account,
           no server, nothing leaves your device.
         </p>
         <p>
-          Poster and cover art is sourced from TMDB (The Movie Database), RAWG, and Steam,
+          Poster and cover art is sourced from TMDB (The Movie Database), RAWG, Steam, TVmaze, and Wikimedia,
           used purely as a visual aid — not redistributed or claimed as original content.
         </p>
         <p>

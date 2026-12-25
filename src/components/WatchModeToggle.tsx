@@ -12,12 +12,12 @@ export function WatchModeToggle({
   mode,
   onChange,
   accent,
-  hasChronoOrder,
+  loreSubtitle,
 }: {
   mode: ViewMode;
   onChange: (mode: ViewMode) => void;
   accent: string;
-  hasChronoOrder: boolean;
+  loreSubtitle: string;
 }) {
   return (
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -38,9 +38,9 @@ export function WatchModeToggle({
               <span className="font-display text-lg leading-none">{m.title}</span>
             </div>
             <p className="mt-1 text-sm font-semibold" style={active ? { color: accent } : undefined}>
-              {m.key === "lore" && !hasChronoOrder ? "Full Catalog" : m.subtitle}
+              {m.key === "lore" ? loreSubtitle : m.subtitle}
             </p>
-            <p className="mt-0.5 text-xs text-text-dim">{m.key === "lore" && !hasChronoOrder ? "Includes related titles" : m.tagline}</p>
+            <p className="mt-0.5 text-xs text-text-dim">{m.key === "lore" && loreSubtitle !== m.subtitle ? "Includes related titles" : m.tagline}</p>
           </button>
         );
       })}

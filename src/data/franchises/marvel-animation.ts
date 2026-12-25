@@ -20,6 +20,16 @@ export const marvelAnimation: Franchise = {
     { slug: "mcu-canon-animation", label: "Modern Marvel Animation", description: "Marvel Studios and Hulu animation, across MCU and separate continuities." },
     { slug: "marvel-knights", label: "Marvel Knights", description: "Standalone Marvel Knights animated shorts and specials." },
   ],
+  timelines: [
+    { slug: "tas", label: "X-Men: The Animated Series & X-Men ’97", titleIds: ["x-men-1992-show", "x-men-97-s1", "x-men-97-s2"], order: "release" },
+    { slug: "spider-verse", label: "Sony Spider-Verse films", titleIds: ["into-the-spider-verse", "across-the-spider-verse", "beyond-the-spider-verse"], order: "release" },
+    { slug: "groot", label: "I Am Groot", titleIds: ["i-am-groot-s1-ma", "i-am-groot-s2-ma"], order: "release" },
+    { slug: "what-if", label: "What If…? anthology", titleIds: ["what-if-s1-ma", "what-if-s2-ma", "what-if-s3-ma"], order: "release" },
+    { slug: "zombies", label: "Marvel Zombies universe", titleIds: ["marvel-zombies-s1-ma", "marvel-zombies-winter-soldier"], order: "release" },
+    { slug: "friendly", label: "Your Friendly Neighborhood Spider-Man", titleIds: ["your-friendly-neighborhood-spider-man-ma", "your-friendly-neighborhood-spider-man-s2"], order: "release" },
+    { slug: "hit-monkey", label: "Hit-Monkey", titleIds: ["hit-monkey-2021", "hit-monkey-s2"], order: "release" },
+    { slug: "main", label: "Other Marvel animated series & films", order: "release" },
+  ],
   titles: [
     // Animated Movies
     { id: "dracula-sovereign-of-the-damned", name: "Dracula: Sovereign of the Damned", year: 1980, type: "movie", tier: "optional", runtimeMinutes: 90, releaseOrder: 1, note: "Standalone Marvel Comics animated feature adapting the Tomb of Dracula series.", collection: "animated-movies" },

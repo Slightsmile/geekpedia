@@ -31,6 +31,8 @@ export interface Title {
   nonMcuCanon?: boolean; // true for Fox X-Men, Sony Spider-Man/Venom, or other legacy/adjacent content not MCU canon
   nonCanon?: boolean; // true for content outside this franchise's own core canon, e.g. Resident Evil's live-action films/TV vs. the games+CGI-movie canon
   collection?: string; // slug of a sub-collection within the franchise, e.g. "new-52", "tomorrowverse", "lego" — must match a Franchise.collections entry
+  alsoInCollections?: string[];
+  timeline?: string; // story continuity; independent of editorial collections
 }
 
 export interface Franchise {
@@ -47,6 +49,13 @@ export interface Franchise {
   hasChronoOrder: boolean;
   defaultEasyOrder: "release" | "chrono";
   titles: Title[];
+  timelines?: {
+    slug: string;
+    label: string;
+    titleIds?: string[];
+    collections?: string[];
+    order?: "release" | "chrono";
+  }[]; // Independent Lore Master sections. Explicit title membership takes priority over collections.
   roadToEvents?: { slug: string; label: string; description: string }[];
   collections?: { slug: string; label: string; description: string }[]; // filterable sub-collections, e.g. New 52/DCAMU, Tomorrowverse, Lego
   collectionsDisplay?: "pills" | "buttons"; // "pills" (default) = small chip row; "buttons" = big cards like Road-to-X/canonToggle, no "All" reset chip

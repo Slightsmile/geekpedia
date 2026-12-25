@@ -11,6 +11,16 @@ export const xMen: Franchise = {
   hasChronoOrder: true,
   defaultEasyOrder: "release",
   collections: [{ slug: "animation", label: "Animation", description: "X-Men animation across separate continuities, also listed on Marvel Animation." }],
+  timelines: [
+    { slug: "shared", label: "Fox films — shared origin", titleIds: ["x-men-first-class"] },
+    { slug: "main", label: "Fox films — original timeline" },
+    { slug: "revised", label: "Fox films — timeline reset", titleIds: ["x-men-days-of-future-past", "x-men-apocalypse", "x-men-dark-phoenix"] },
+    { slug: "deadpool", label: "Deadpool & multiverse crossover", titleIds: ["deadpool", "deadpool-2", "deadpool-wolverine-xmen"] },
+    { slug: "logan", label: "Logan — possible future", titleIds: ["logan"] },
+    { slug: "adjacent", label: "Separate live-action stories", titleIds: ["legion", "the-gifted", "the-new-mutants"], order: "release" },
+    { slug: "tas", label: "The Animated Series & X-Men ’97", titleIds: ["x-men-1992-show", "x-men-97-s1", "x-men-97-s2"] },
+    { slug: "animated", label: "Separate animated adaptations", collections: ["animation"], order: "release" },
+  ],
   titles: [
     { id: "x-men", name: "X-Men", year: 2000, type: "movie", tier: "essential", runtimeMinutes: 104, releaseOrder: 1, chronoOrder: 6, note: "Rogue and Wolverine meet the X-Men as Magneto targets a world summit." },
     { id: "x2", name: "X2: X-Men United", year: 2003, type: "movie", tier: "essential", runtimeMinutes: 133, releaseOrder: 2, chronoOrder: 7, note: "The X-Men join forces with Magneto to stop William Stryker." },

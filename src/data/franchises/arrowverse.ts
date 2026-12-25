@@ -1,5 +1,9 @@
 import type { Franchise } from "@/types/watch-order";
 
+function seasons(series: string, count: number) {
+  return Array.from({ length: count }, (_, i) => `${series}-s${i + 1}`);
+}
+
 export const arrowverse: Franchise = {
   slug: "arrowverse",
   name: "Arrowverse",
@@ -7,9 +11,26 @@ export const arrowverse: Franchise = {
   tagline: "The CW's shared DC universe — from Arrow to Crisis on Infinite Earths.",
   accent: { primary: "#2ecc71", secondary: "#0b1a10", text: "#ffffff" },
   description:
-    "Arrow, The Flash, Supergirl, Legends of Tomorrow, Vixen, Constantine, Black Lightning, and Batwoman form the main crossover roster. Stargirl and Superman & Lois have their own settings. Lore Master places related shows and films alongside the crossover episodes that reference them.",
+    "Arrow, The Flash, Supergirl, Legends of Tomorrow, Vixen, Constantine, Black Lightning, and Batwoman form the main crossover roster. Lore Master gives a season-level viewing order for those crossovers, with separate sections for other worlds and adaptations.",
   hasChronoOrder: false,
   defaultEasyOrder: "release",
+  timelines: [
+    { slug: "main", label: "Arrowverse crossover viewing order", order: "chrono" },
+    { slug: "stargirl", label: "Stargirl — Earth-2", titleIds: seasons("stargirl", 3) },
+    { slug: "superman-lois", label: "Superman & Lois", titleIds: seasons("superman-lois", 4) },
+    { slug: "earth-66", label: "Batman (1966) — Earth-66", titleIds: seasons("batman-1966", 3) },
+    { slug: "earth-89", label: "Tim Burton’s Batman — Earth-89", titleIds: ["tim-burton-s-batman"] },
+    { slug: "earth-90", label: "The Flash (1990) — Earth-90", titleIds: ["the-flash-1990-s1"] },
+    { slug: "earth-167", label: "Smallville — Earth-167", titleIds: seasons("smallville", 10) },
+    { slug: "earth-666", label: "Lucifer — Earth-666", titleIds: seasons("lucifer", 6) },
+    { slug: "earth-203", label: "Birds of Prey — Earth-203", titleIds: ["birds-of-prey-s1"] },
+    { slug: "earth-9", label: "Titans — Earth-9", titleIds: seasons("titans", 4) },
+    { slug: "earth-21", label: "Doom Patrol — Earth-21", titleIds: seasons("doom-patrol", 4) },
+    { slug: "earth-19", label: "Swamp Thing — Earth-19", titleIds: ["swamp-thing-s1"] },
+    { slug: "earth-96", label: "Superman Returns — Earth-96", titleIds: ["superman-returns"] },
+    { slug: "earth-12", label: "Green Lantern — Earth-12", titleIds: ["green-lantern-2011"] },
+    { slug: "related", label: "Other DC films in separate continuities", titleIds: ["city-of-demons-arrowverse", "knights-and-dragons-arrowverse", "blue-beetle", "the-batman-part-ii"] },
+  ],
   titles: [
     { id: "arrow-s1", name: "Arrow (Season 1)", year: 2012, endYear: 2013, type: "show", tier: "essential", runtimeMinutes: 962, releaseOrder: 1, seasons: [{ label: "Season 1", year: 2012, episodes: 23 }], note: "Oliver Queen returns from Lian Yu and begins targeting corruption in Starling City." },
     { id: "arrow-s2", name: "Arrow (Season 2)", year: 2013, endYear: 2014, type: "show", tier: "essential", runtimeMinutes: 963, releaseOrder: 2, seasons: [{ label: "Season 2", year: 2013, episodes: 23 }], note: "Slade Wilson returns, forcing Oliver to confront what happened on the island." },

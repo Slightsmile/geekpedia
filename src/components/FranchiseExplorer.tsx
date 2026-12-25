@@ -8,7 +8,7 @@ import { TitleCard, typeMeta } from "@/components/TitleCard";
 import { ProgressTracker } from "@/components/ProgressTracker";
 import { StatsBar } from "@/components/StatsBar";
 import { useProgress } from "@/lib/use-progress";
-import { compareChronology, compareRelease } from "@/lib/title-order";
+import { compareChronology, compareRelease, inCollection, loreSections } from "@/lib/title-order";
 
 type TypeFilter = "movies" | "shows" | "specials" | "games";
 type Layout = "list" | "grid";
@@ -71,7 +71,7 @@ export function FranchiseExplorer({ franchise }: { franchise: Franchise }) {
       }
       return list;
     }
-    let list = mode === "lore" ? sortedByChrono : sortedByRelease;
+    let list = sortedByRelease;
     if (mode === "noob") {
       list = list.filter((t) => t.tier === "essential");
     } else if (mode !== "lore") {
@@ -99,16 +99,21 @@ export function FranchiseExplorer({ franchise }: { franchise: Franchise }) {
       list = list.filter((t) => t.nonCanon);
     }
     if (middleOnly && franchise.canonToggle?.middleButton) {
-      list = list.filter((t) => t.collection === franchise.canonToggle!.middleButton!.collection);
+      const collection = franchise.canonToggle.middleButton.collection;
+      list = list.filter((t) => inCollection(t, collection));
     }
     if (collectionFilter) {
-      list = list.filter((t) => t.collection === collectionFilter);
+      list = list.filter((t) => inCollection(t, collectionFilter));
     }
     return list;
   }, [mode, typeFilters, mcuOnly, nonMcuOnly, canonOnly, nonCanonOnly, middleOnly, collectionFilter, roadTo, sortedByRelease, sortedByChrono, franchise.hasChronoOrder, franchise.canonToggle, franchise.roadToEvents]);
 
+  const sections = useMemo(() => mode === "lore" && !roadTo
+    ? loreSections(franchise, visibleTitles)
+    : [{ label: "", titles: visibleTitles }], [mode, roadTo, franchise, visibleTitles]);
+
   const handleResume = () => {
-    const next = visibleTitles.find((t) => !watched.has(t.id));
+    const next = sections.flatMap((section) => section.titles).find((t) => !watched.has(t.id));
     if (next) {
       setSpotlight(`Resume with: ${next.name} (${next.year})`);
     } else {
@@ -140,7 +145,7 @@ export function FranchiseExplorer({ franchise }: { franchise: Franchise }) {
             window.history.replaceState(null, "", url);
           }}
           accent={franchise.accent.primary}
-          hasChronoOrder={franchise.hasChronoOrder}
+          loreSubtitle={franchise.timelines ? "By Continuity" : franchise.hasChronoOrder ? "Chronological Order" : "Full Catalog"}
         />
 
         {franchise.slug === "mcu" && (
@@ -437,25 +442,25 @@ export function FranchiseExplorer({ franchise }: { franchise: Franchise }) {
         )}
       </div>
 
-      <ul
-        className={
-          layout === "grid"
-            ? "grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4"
-            : "flex flex-col gap-3"
-        }
-      >
-        {visibleTitles.map((title, i) => (
-          <TitleCard
-            key={title.id}
-            title={title}
-            index={i + 1}
-            accent={franchise.accent}
-            watched={watched.has(title.id)}
-            onToggle={toggle}
-            layout={layout}
-          />
-        ))}
-      </ul>
+      {visibleTitles.length === 0 && <p className="py-4 text-center text-text-dim">No titles match these filters in this mode.</p>}
+      {sections.map(({ label, titles }) => (
+        <section key={label} className={label ? "mb-8" : undefined}>
+          {label && <h2 className="mb-3 font-display text-2xl">{label}</h2>}
+          <ul className={layout === "grid" ? "grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4" : "flex flex-col gap-3"}>
+            {titles.map((title, i) => (
+              <TitleCard
+                key={title.id}
+                title={title}
+                index={i + 1}
+                accent={franchise.accent}
+                watched={watched.has(title.id)}
+                onToggle={toggle}
+                layout={layout}
+              />
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import type { Title } from "@/types/watch-order";
 import { formatRuntime } from "@/lib/runtime";
 import { posterUrls } from "@/data/posters";
@@ -28,6 +29,21 @@ function seasonSummary(seasons: NonNullable<Title["seasons"]>) {
   return `${label}${totalEps ? ` · ${totalEps} eps` : ""}`;
 }
 
+function Cover({ title, sizes }: { title: Title; sizes: string }) {
+  const [failedUrl, setFailedUrl] = useState<string>();
+  const poster = posterUrls[title.id];
+  if (poster && poster !== failedUrl) {
+    return <Image src={poster} alt={`${title.name} artwork`} fill sizes={sizes}
+      className="object-cover" unoptimized onError={() => setFailedUrl(poster)} />;
+  }
+  return (
+    <div className="halftone-overlay flex h-full flex-col items-center justify-center gap-1 px-1.5 pt-5 text-center text-white" aria-hidden>
+      <span className="line-clamp-4 max-w-36 font-display text-xs leading-tight">{title.name}</span>
+      <span className="text-[10px]">{title.year}</span>
+    </div>
+  );
+}
+
 export function TitleCard({
   title,
   index,
@@ -44,7 +60,6 @@ export function TitleCard({
   layout?: "list" | "grid";
 }) {
   const meta = typeMeta[title.type];
-  const poster = posterUrls[title.id];
 
   if (layout === "grid") {
     return (
@@ -61,20 +76,7 @@ export function TitleCard({
           className="relative aspect-2/3 w-full shrink-0 overflow-hidden"
           style={{ background: `linear-gradient(160deg, ${accent.primary}55, ${accent.secondary})` }}
         >
-          {poster ? (
-            <Image
-              src={poster}
-              alt={`${title.name} poster`}
-              fill
-              sizes="(max-width: 640px) 50vw, 200px"
-              className="object-cover"
-              unoptimized
-            />
-          ) : (
-            <div className="halftone-overlay flex h-full w-full items-center justify-center text-4xl" aria-hidden>
-              {meta.icon}
-            </div>
-          )}
+          <Cover title={title} sizes="(max-width: 640px) 50vw, 200px" />
           <span className="absolute left-1.5 top-1.5 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-bold text-white">
             {index}
           </span>
@@ -131,20 +133,7 @@ export function TitleCard({
         className="relative h-24 w-16 shrink-0 overflow-hidden rounded-lg sm:h-32 sm:w-[88px]"
         style={{ background: `linear-gradient(160deg, ${accent.primary}55, ${accent.secondary})` }}
       >
-        {poster ? (
-          <Image
-            src={poster}
-            alt={`${title.name} poster`}
-            fill
-            sizes="88px"
-            className="object-cover"
-            unoptimized
-          />
-        ) : (
-          <div className="halftone-overlay flex h-full w-full items-center justify-center text-2xl" aria-hidden>
-            {meta.icon}
-          </div>
-        )}
+        <Cover title={title} sizes="88px" />
         <span className="absolute left-1.5 top-1.5 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-bold text-white">
           {index}
         </span>

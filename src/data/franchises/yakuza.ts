@@ -21,6 +21,12 @@ export const yakuza: Franchise = {
       collection: "judgment",
     },
   },
+  timelines: [
+    { slug: "main", label: "Main timeline & Judgment" },
+    { slug: "psp", label: "Kurohyō — PSP side stories", titleIds: ["kurohyo", "kurohyo-2"] },
+    { slug: "historical", label: "Historical reimaginings", titleIds: ["ryu-ga-gotoku-kenzan", "ryu-ga-gotoku-ishin-2014", "like-a-dragon-ishin-2023"], order: "release" },
+    { slug: "alternate", label: "Alternate stories and related games", titleIds: ["yakuza-dead-souls-2011", "ryu-ga-gotoku-online", "fist-of-north-star-lost-paradise", "streets-of-kamurocho"], order: "release" },
+  ],
   titles: [
     { id: "yakuza-2005", name: "Yakuza", year: 2005, type: "game", tier: "optional", runtimeMinutes: 900, releaseOrder: 1, chronoOrder: 2, collection: "mainline", note: "The original — largely superseded by Yakuza Kiwami's 2016 remake." },
     { id: "yakuza-2-2006", name: "Yakuza 2", year: 2006, type: "game", tier: "optional", runtimeMinutes: 900, releaseOrder: 2, chronoOrder: 3, collection: "mainline", note: "Superseded by Yakuza Kiwami 2's 2017 remake." },
@@ -33,21 +39,21 @@ export const yakuza: Franchise = {
     { id: "yakuza-kiwami-2-2017", name: "Yakuza Kiwami 2", year: 2017, type: "game", tier: "essential", runtimeMinutes: 900, releaseOrder: 10, chronoOrder: 3, collection: "mainline", note: "A remake of Yakuza 2 with modern gameplay, set in 2006." },
     { id: "yakuza-like-a-dragon-2020", name: "Yakuza: Like a Dragon", year: 2020, type: "game", tier: "essential", runtimeMinutes: 1200, releaseOrder: 12, chronoOrder: 9, collection: "mainline", note: "Introduces new protagonist Ichiban Kasuga and shifts from real-time brawler combat to turn-based RPG gameplay. Set in 2019." },
     { id: "like-a-dragon-ishin-2023", name: "Like a Dragon: Ishin!", year: 2023, type: "game", tier: "optional", runtimeMinutes: 1080, releaseOrder: 14, chronoOrder: 100, collection: "historical-spinoff", nonCanon: true, note: "A remake of the Japan-only Ryu ga Gotoku Ishin!, set in 1860s Japan with familiar faces — not part of the main timeline." },
-    { id: "like-a-dragon-gaiden-2023", name: "Like a Dragon Gaiden: The Man Who Erased His Name", year: 2023, type: "game", tier: "optional", runtimeMinutes: 480, releaseOrder: 15, chronoOrder: 8.5, collection: "mainline", note: "Bridges Yakuza 6 and Infinite Wealth, overlapping 2019-2023 — an essential connective tissue story despite being optional in Noob mode." },
+    { id: "like-a-dragon-gaiden-2023", name: "Like a Dragon Gaiden: The Man Who Erased His Name", year: 2023, type: "game", tier: "optional", runtimeMinutes: 480, releaseOrder: 15, chronoOrder: 9.1, collection: "mainline", note: "Spans the years after Yakuza 6 and overlaps Yakuza: Like a Dragon. Play after Like a Dragon for its late-game events." },
     { id: "like-a-dragon-infinite-wealth-2024", name: "Like a Dragon: Infinite Wealth", year: 2024, type: "game", tier: "essential", runtimeMinutes: 1500, releaseOrder: 16, chronoOrder: 10, collection: "mainline", note: "Continues Ichiban's story while concluding Kiryu's long journey — set in 2023." },
     { id: "pirate-yakuza-hawaii-2025", name: "Like a Dragon: Pirate Yakuza in Hawaii", year: 2025, type: "game", tier: "recommended", runtimeMinutes: 900, releaseOrder: 17, chronoOrder: 11, collection: "mainline", note: "A direct continuation after Infinite Wealth — play this last in the current timeline." },
 
     // --- Judgment Series (canon) ---
     { id: "judgment-2018", name: "Judgment", year: 2018, type: "game", tier: "recommended", runtimeMinutes: 1080, releaseOrder: 11, chronoOrder: 8, collection: "judgment", note: "A detective-drama spin-off sharing the same world, locations, and events as the main series — set in 2018." },
-    { id: "lost-judgment-2021", name: "Lost Judgment", year: 2021, type: "game", tier: "recommended", runtimeMinutes: 1080, releaseOrder: 13, chronoOrder: 8.7, collection: "judgment", note: "Direct sequel to Judgment, set in 2021." },
+    { id: "lost-judgment-2021", name: "Lost Judgment", year: 2021, type: "game", tier: "recommended", runtimeMinutes: 1080, releaseOrder: 13, chronoOrder: 9.2, collection: "judgment", note: "Direct sequel to Judgment, set in 2021." },
 
     // --- Historical Spin-Off (separate continuity) ---
     { id: "ryu-ga-gotoku-kenzan", name: "Ryu ga Gotoku Kenzan!", year: 2008, type: "game", tier: "optional", runtimeMinutes: 900, releaseOrder: 2.5, chronoOrder: 99, collection: "historical-spinoff", nonCanon: true, note: "Japan-only PS3 game starring a fictionalized Miyamoto Musashi. It is a separate story from Ishin!." },
 
     // --- Non-Canon ---
     { id: "yakuza-dead-souls-2011", name: "Yakuza: Dead Souls", year: 2011, type: "game", tier: "optional", runtimeMinutes: 900, releaseOrder: 5, chronoOrder: 101, collection: "non-canon", nonCanon: true, note: "A zombie-outbreak spin-off explicitly non-canon to the main story." },
-    { id: "kurohyo", name: "Kurohyō: Ryū ga Gotoku Shinshō", year: 2010, type: "game", tier: "optional", runtimeMinutes: 0, releaseOrder: 20, note: "Japan-only PSP spin-off featuring Tatsuya Ukyo.", collection: "non-canon", nonCanon: true, chronoOrder: 102 },
-    { id: "kurohyo-2", name: "Kurohyō 2: Ryū ga Gotoku Ashura Hen", year: 2012, type: "game", tier: "optional", runtimeMinutes: 0, releaseOrder: 20, note: "Japan-only PSP sequel to Kurohyō.", collection: "non-canon", nonCanon: true, chronoOrder: 102 },
+    { id: "kurohyo", name: "Kurohyō: Ryū ga Gotoku Shinshō", year: 2010, type: "game", tier: "optional", runtimeMinutes: 0, releaseOrder: 20, note: "Japan-only PSP spin-off featuring Tatsuya Ukyo.", collection: "non-canon", chronoOrder: 102 },
+    { id: "kurohyo-2", name: "Kurohyō 2: Ryū ga Gotoku Ashura Hen", year: 2012, type: "game", tier: "optional", runtimeMinutes: 0, releaseOrder: 20, note: "Japan-only PSP sequel to Kurohyō.", collection: "non-canon", chronoOrder: 102 },
     { id: "ryu-ga-gotoku-online", name: "Ryū ga Gotoku Online", year: 2018, type: "game", tier: "optional", runtimeMinutes: 0, releaseOrder: 20, note: "Japan-only mobile and PC game with an alternate take on Ichiban Kasuga.", collection: "non-canon", nonCanon: true, chronoOrder: 102 },
     { id: "fist-of-north-star-lost-paradise", name: "Fist of the North Star: Lost Paradise", year: 2018, type: "game", tier: "optional", runtimeMinutes: 0, releaseOrder: 20, note: "RGG Studio spin-off based on the Fist of the North Star manga.", collection: "non-canon", nonCanon: true, chronoOrder: 102 },
     { id: "streets-of-kamurocho", name: "Streets of Kamurocho", year: 2020, type: "game", tier: "optional", runtimeMinutes: 0, releaseOrder: 20, note: "Short Sega anniversary game using Streets of Rage gameplay.", collection: "non-canon", nonCanon: true, chronoOrder: 102 },

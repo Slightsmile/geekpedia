@@ -28,6 +28,6 @@ export const netflixMarvel: Franchise = {
     { id: "daredevil-born-again-s2-nf", name: "Daredevil: Born Again (Season 2)", year: 2026, type: "show", tier: "recommended", runtimeMinutes: 400, releaseOrder: 16, chronoOrder: 16, seasons: [{ label: "Season 2", year: 2026, episodes: 8 }], note: "Matt and his allies challenge Mayor Fisk’s grip on New York." },
     { id: "punisher-one-last-kill-nf", name: "The Punisher: One Last Kill", year: 2026, type: "special", tier: "recommended", runtimeMinutes: 51, releaseOrder: 17, chronoOrder: 17, note: "Marvel Television special following Frank Castle after Born Again Season 2." },
     { id: "daredevil-born-again-nf", name: "Daredevil: Born Again", year: 2025, type: "show", tier: "essential", runtimeMinutes: 480, releaseOrder: 15, seasons: [{ label: "Season 1", year: 2025, episodes: 9 }], note: "The MCU-canon continuation of the Netflix Daredevil — see also the MCU page." },
-    { id: "daredevil-born-again-s3", name: "Daredevil: Born Again (Season 3)", year: 2027, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 146, note: "Upcoming third season of the Marvel Television revival.", seasons: [{ label: "Season 3", year: 2027 }], chronoOrder: 149.5 },
+    { id: "daredevil-born-again-s3", name: "Daredevil: Born Again (Season 3)", year: 2027, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 18, note: "Upcoming third season of the Marvel Television revival.", seasons: [{ label: "Season 3", year: 2027 }] },
   ],
 };

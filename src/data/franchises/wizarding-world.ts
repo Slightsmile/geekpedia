@@ -10,6 +10,10 @@ export const wizardingWorld: Franchise = {
     "Eight Harry Potter films tell one continuous story with no branching timelines. Fantastic Beasts is a prequel series set 60+ years earlier, following Newt Scamander, a young Albus Dumbledore, and the rise of Gellert Grindelwald — but it was written assuming you already know Harry Potter, so release order is the better first watch even though the timelines don't overlap.",
   hasChronoOrder: true,
   defaultEasyOrder: "release",
+  timelines: [
+    { slug: "main", label: "Films — Fantastic Beasts & Harry Potter" },
+    { slug: "hbo", label: "HBO adaptation", titleIds: ["harry-potter-hbo-s1"] },
+  ],
   titles: [
     { id: "harry-potter-sorcerers-stone", name: "Harry Potter and the Sorcerer's Stone", year: 2001, type: "movie", tier: "essential", runtimeMinutes: 152, releaseOrder: 1, chronoOrder: 4, note: "Introduces Harry, Hogwarts, and the Wizarding World. Set 1991–1992. Released outside the US as Harry Potter and the Philosopher's Stone." },
     { id: "harry-potter-chamber-of-secrets", name: "Harry Potter and the Chamber of Secrets", year: 2002, type: "movie", tier: "essential", runtimeMinutes: 161, releaseOrder: 2, chronoOrder: 5, note: "Set 1992–1993." },
