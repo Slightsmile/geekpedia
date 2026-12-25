@@ -23,7 +23,7 @@ export const residentEvil: Franchise = {
     { slug: "side-stories", label: "Side Stories", description: "Survivor, Dead Aim, and the Chronicles rail-shooters — minor canon entries." },
     { slug: "cgi-movies", label: "CGI Movies", description: "Degeneration, Damnation, Vendetta, Infinite Darkness, and Death Island — canon to the game universe." },
     { slug: "milla-universe", label: "Milla Jovovich Films", description: "The original 2002-2016 live-action series — not canon to the games." },
-    { slug: "live-action-reboot", label: "Live-Action Reboot & TV", description: "Welcome to Raccoon City (2021) and the Netflix series (2022) — not canon to the games." },
+    { slug: "live-action-reboot", label: "Live-Action Reboot & TV", description: "The 2021 and 2026 reboots and the Netflix series (2022) — not canon to the games." },
   ],
   titles: [
     // --- Mainline Games ---
@@ -41,7 +41,7 @@ export const residentEvil: Franchise = {
     { id: "resident-evil-3-remake-2020", name: "Resident Evil 3 (Remake)", year: 2020, type: "game", tier: "optional", runtimeMinutes: 300, releaseOrder: 14, chronoOrder: 4, collection: "mainline", note: "Runs concurrently with RE2's remake — starts before RE2 and ends after it." },
     { id: "resident-evil-village-2021", name: "Resident Evil Village", year: 2021, type: "game", tier: "essential", runtimeMinutes: 480, releaseOrder: 15, chronoOrder: 12, collection: "mainline", note: "Direct sequel to RE7 and a strong finale for Ethan Winters' story." },
     { id: "resident-evil-4-remake-2023", name: "Resident Evil 4 (Remake)", year: 2023, type: "game", tier: "essential", runtimeMinutes: 480, releaseOrder: 16, chronoOrder: 6, collection: "mainline", note: "One of the greatest games ever made — a masterful modern remake of RE4." },
-    { id: "resident-evil-requiem-2026", name: "Resident Evil Requiem", year: 2026, type: "game", tier: "recommended", runtimeMinutes: 480, releaseOrder: 17, chronoOrder: 13, collection: "mainline", note: "Upcoming — currently the latest known point in the game canon's timeline." },
+    { id: "resident-evil-requiem-2026", name: "Resident Evil Requiem", year: 2026, type: "game", tier: "recommended", runtimeMinutes: 480, releaseOrder: 17, chronoOrder: 13, collection: "mainline", note: "Released in February 2026. Grace Ashcroft and Leon S. Kennedy investigate a new case tied to Raccoon City." },
 
     // --- Revelations Series ---
     { id: "resident-evil-revelations-2012", name: "Resident Evil Revelations", year: 2012, type: "game", tier: "recommended", runtimeMinutes: 420, releaseOrder: 9, chronoOrder: 7, collection: "revelations", note: "Canon side story following Jill Valentine and Chris Redfield aboard the Queen Zenobia." },
@@ -61,8 +61,8 @@ export const residentEvil: Franchise = {
     { id: "re-degeneration-2008", name: "Resident Evil: Degeneration", year: 2008, type: "movie", tier: "recommended", runtimeMinutes: 97, releaseOrder: 7.6, chronoOrder: 6.5, collection: "cgi-movies", note: "Canon to the game universe — best watched after Resident Evil 4." },
     { id: "re-damnation-2012", name: "Resident Evil: Damnation", year: 2012, type: "movie", tier: "recommended", runtimeMinutes: 100, releaseOrder: 10.5, chronoOrder: 8.5, collection: "cgi-movies", note: "Canon to the game universe — best watched after Resident Evil 5." },
     { id: "re-vendetta-2017", name: "Resident Evil: Vendetta", year: 2017, type: "movie", tier: "recommended", runtimeMinutes: 97, releaseOrder: 12.5, chronoOrder: 10.5, collection: "cgi-movies", note: "Canon to the game universe — best watched after Resident Evil 6." },
-    { id: "re-infinite-darkness-2021", name: "Resident Evil: Infinite Darkness", year: 2021, type: "show", tier: "recommended", runtimeMinutes: 240, releaseOrder: 15.4, chronoOrder: 10.6, collection: "cgi-movies", seasons: [{ label: "Season 1", year: 2021, episodes: 4 }], note: "Canon Netflix CGI series — best watched after Degeneration, bridging toward RE6-era politics." },
-    { id: "re-death-island-2023", name: "Resident Evil: Death Island", year: 2023, type: "movie", tier: "recommended", runtimeMinutes: 100, releaseOrder: 16.5, chronoOrder: 12.5, collection: "cgi-movies", note: "Canon to the game universe — best watched after Village (or after Vendetta if following strict release order)." },
+    { id: "re-infinite-darkness-2021", name: "Resident Evil: Infinite Darkness", year: 2021, type: "show", tier: "recommended", runtimeMinutes: 104, releaseOrder: 15.4, chronoOrder: 6.6, collection: "cgi-movies", seasons: [{ label: "Season 1", year: 2021, episodes: 4 }], note: "Canon CGI miniseries set in 2006, shortly after Degeneration." },
+    { id: "re-death-island-2023", name: "Resident Evil: Death Island", year: 2023, type: "movie", tier: "recommended", runtimeMinutes: 100, releaseOrder: 16.5, chronoOrder: 10.6, collection: "cgi-movies", note: "The game-canon CGI film takes place in 2015, after Vendetta and before Resident Evil 7." },
 
     // --- Live-Action: Milla Jovovich Universe (non-canon) ---
     { id: "re-2002-film", name: "Resident Evil", year: 2002, type: "movie", tier: "optional", runtimeMinutes: 100, releaseOrder: 100, chronoOrder: 100, collection: "milla-universe", nonCanon: true, note: "Not canon to the games — the start of the separate Milla Jovovich live-action series." },
@@ -74,6 +74,16 @@ export const residentEvil: Franchise = {
 
     // --- Live-Action Reboot & TV (non-canon) ---
     { id: "re-welcome-to-raccoon-city-2021", name: "Resident Evil: Welcome to Raccoon City", year: 2021, type: "movie", tier: "optional", runtimeMinutes: 107, releaseOrder: 106, chronoOrder: 106, collection: "live-action-reboot", nonCanon: true, note: "Not canon to the games — a separate reboot attempt more faithful in tone to RE1/RE2, but its own continuity." },
+    { id: "re-zach-cregger-2026", name: "Resident Evil", year: 2026, type: "movie", tier: "optional", runtimeMinutes: 90, releaseOrder: 108, chronoOrder: 108, nonCanon: true, note: "Zach Cregger’s standalone adaptation follows a medical courier caught in an outbreak. It opened September 18, 2026.", collection: "live-action-reboot" },
     { id: "re-netflix-2022", name: "Resident Evil", year: 2022, type: "show", tier: "optional", runtimeMinutes: 400, releaseOrder: 107, chronoOrder: 107, collection: "live-action-reboot", nonCanon: true, seasons: [{ label: "Season 1", year: 2022, episodes: 8 }], note: "Not canon to the games — Netflix series, cancelled after one season." },
+    { id: "re-survivor-2", name: "Resident Evil Survivor 2 – Code: Veronica", year: 2001, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Arcade rail shooter inspired by Code: Veronica.", chronoOrder: 90, collection: "side-stories" },
+    { id: "re-gaiden", name: "Resident Evil Gaiden", year: 2001, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Game Boy Color spin-off following Leon and Barry aboard a cruise ship.", chronoOrder: 90, collection: "side-stories" },
+    { id: "re-operation-raccoon-city", name: "Resident Evil: Operation Raccoon City", year: 2012, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Squad-based alternate retelling of the Raccoon City outbreak.", chronoOrder: 90, collection: "side-stories" },
+    { id: "re-umbrella-corps", name: "Umbrella Corps", year: 2016, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Multiplayer-focused spin-off about mercenaries exploring biohazard sites.", chronoOrder: 90, collection: "side-stories" },
+    { id: "re-resistance", name: "Resident Evil Resistance", year: 2020, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Asymmetric multiplayer spin-off bundled with the Resident Evil 3 remake.", chronoOrder: 90, collection: "side-stories" },
+    { id: "re-reverse", name: "Resident Evil Re:Verse", year: 2022, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Multiplayer anniversary game; its online service has shut down.", chronoOrder: 90, collection: "side-stories" },
+    { id: "re-survival-unit", name: "Resident Evil Survival Unit", year: 2025, type: "game", tier: "extended", runtimeMinutes: 0, releaseOrder: 30, note: "Mobile strategy spin-off featuring characters from across the franchise.", chronoOrder: 90, collection: "side-stories" },
+    { id: "re-4d-executer", name: "Biohazard 4D-Executer", year: 2000, type: "short", tier: "extended", runtimeMinutes: 20, releaseOrder: 30, note: "Japan-only CGI attraction short about an Umbrella team in Raccoon City.", chronoOrder: 90, collection: "side-stories" },
+    { id: "re-code-veronica-remake", name: "Resident Evil Veronica", year: 2027, type: "game", tier: "optional", runtimeMinutes: 0, releaseOrder: 109, note: "Upcoming remake of Code: Veronica, scheduled for fall 2027. It revisits Claire and Chris Redfield’s story.", chronoOrder: 5.1, collection: "mainline" },
   ],
 };

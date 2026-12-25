@@ -1,13 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import type { Franchise, MediaType } from "@/types/watch-order";
 import { WatchModeToggle, type ViewMode } from "@/components/WatchModeToggle";
 import { TitleCard, typeMeta } from "@/components/TitleCard";
 import { ProgressTracker } from "@/components/ProgressTracker";
 import { StatsBar } from "@/components/StatsBar";
 import { useProgress } from "@/lib/use-progress";
+import { compareChronology, compareRelease } from "@/lib/title-order";
 
 type TypeFilter = "movies" | "shows" | "specials" | "games";
 type Layout = "list" | "grid";
@@ -22,11 +23,9 @@ const typeFilterMeta: Record<TypeFilter, { label: string; color: string }> = {
 const VALID_MODES: ViewMode[] = ["noob", "geek", "lore"];
 
 export function FranchiseExplorer({ franchise }: { franchise: Franchise }) {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const modeParam = searchParams.get("mode");
-  const initialMode: ViewMode = VALID_MODES.includes(modeParam as ViewMode) ? (modeParam as ViewMode) : "noob";
-  const [mode, setMode] = useState<ViewMode>(initialMode);
+  const mode = VALID_MODES.find((value) => value === modeParam) ?? "noob";
   const [typeFilters, setTypeFilters] = useState<Set<TypeFilter>>(new Set());
   const [mcuOnly, setMcuOnly] = useState(false);
   const [nonMcuOnly, setNonMcuOnly] = useState(false);
@@ -39,41 +38,24 @@ export function FranchiseExplorer({ franchise }: { franchise: Franchise }) {
   const [spotlight, setSpotlight] = useState<string | null>(null);
   const { watched, toggle, reset, hydrated } = useProgress(franchise.slug);
 
-  const updateMode = useCallback(
-    (m: ViewMode) => {
-      setMode(m);
-      const params = new URLSearchParams(searchParams.toString());
-      params.set("mode", m);
-      router.replace(`?${params.toString()}`, { scroll: false });
-    },
-    [router, searchParams]
-  );
-
-  useEffect(() => {
-    if (VALID_MODES.includes(modeParam as ViewMode) && modeParam !== mode) {
-      setMode(modeParam as ViewMode);
-    }
-  }, [modeParam, mode]);
-
   const isSpecialType = (t: MediaType) => t === "special" || t === "short";
 
   const availableTypeFilters = useMemo(() => {
-    const present = new Set(franchise.titles.map((t) => t.type));
+    const present = new Set(franchise.titles.filter((t) => mode === "lore" || (mode === "noob" ? t.tier === "essential" : t.tier !== "extended")).map((t) => t.type));
     const filters: TypeFilter[] = [];
     if (present.has("movie")) filters.push("movies");
     if (present.has("show")) filters.push("shows");
     if (present.has("special") || present.has("short")) filters.push("specials");
     if (present.has("game")) filters.push("games");
     return filters;
-  }, [franchise.titles]);
+  }, [franchise.titles, mode]);
 
   const sortedByRelease = useMemo(
-    () => [...franchise.titles].sort((a, b) => a.releaseOrder - b.releaseOrder),
+    () => [...franchise.titles].sort(compareRelease),
     [franchise]
   );
   const sortedByChrono = useMemo(
-    () =>
-      [...franchise.titles].sort((a, b) => (a.chronoOrder ?? a.releaseOrder) - (b.chronoOrder ?? b.releaseOrder)),
+    () => [...franchise.titles].sort(compareChronology),
     [franchise]
   );
 
@@ -83,13 +65,13 @@ export function FranchiseExplorer({ franchise }: { franchise: Franchise }) {
       const hasMcuOnlyVariant = franchise.roadToEvents?.some((e) => e.slug === mcuOnlySlug);
       const effectiveRoadTo = mcuOnly && hasMcuOnlyVariant ? mcuOnlySlug : roadTo;
       const base = mode === "lore" && franchise.hasChronoOrder ? sortedByChrono : sortedByRelease;
-      let list = base.filter((t) => t.roadTo?.includes(effectiveRoadTo));
+      let list = base.filter((t) => t.roadTo?.includes(effectiveRoadTo) && (!mcuOnly || !t.nonMcuCanon));
       if (nonMcuOnly) {
         list = list.filter((t) => t.nonMcuCanon);
       }
       return list;
     }
-    let list = mode === "lore" && franchise.hasChronoOrder ? sortedByChrono : sortedByRelease;
+    let list = mode === "lore" ? sortedByChrono : sortedByRelease;
     if (mode === "noob") {
       list = list.filter((t) => t.tier === "essential");
     } else if (mode !== "lore") {
@@ -123,7 +105,7 @@ export function FranchiseExplorer({ franchise }: { franchise: Franchise }) {
       list = list.filter((t) => t.collection === collectionFilter);
     }
     return list;
-  }, [mode, typeFilters, mcuOnly, nonMcuOnly, canonOnly, nonCanonOnly, middleOnly, collectionFilter, roadTo, sortedByRelease, sortedByChrono, franchise.hasChronoOrder, franchise.canonToggle]);
+  }, [mode, typeFilters, mcuOnly, nonMcuOnly, canonOnly, nonCanonOnly, middleOnly, collectionFilter, roadTo, sortedByRelease, sortedByChrono, franchise.hasChronoOrder, franchise.canonToggle, franchise.roadToEvents]);
 
   const handleResume = () => {
     const next = visibleTitles.find((t) => !watched.has(t.id));
@@ -152,9 +134,13 @@ export function FranchiseExplorer({ franchise }: { franchise: Franchise }) {
           onChange={(m) => {
             setRoadTo(null);
             setSpotlight(null);
-            updateMode(m);
+            setTypeFilters(new Set());
+            const url = new URL(window.location.href);
+            url.searchParams.set("mode", m);
+            window.history.replaceState(null, "", url);
           }}
           accent={franchise.accent.primary}
+          hasChronoOrder={franchise.hasChronoOrder}
         />
 
         {franchise.slug === "mcu" && (

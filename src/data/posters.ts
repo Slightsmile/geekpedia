@@ -1,6 +1,8 @@
-// Poster/cover thumbnails sourced from TMDB (The Movie Database) and RAWG (video games),
+// Poster/cover thumbnails sourced from TMDB, RAWG, and Steam,
 // used here purely as a visual watch-order aid — not redistributed or claimed as original content.
 export const posterUrls: Record<string, string> = {
+  "the-daily-bugle-s1": "/daily-bugle.svg",
+  "the-daily-bugle-s2": "/daily-bugle.svg",
   "resident-evil-1996": "https://media.rawg.io/media/games/510/51039d0ec5dc8c3e08ae4374dfceecec.jpg",
   "resident-evil-2-1998": "https://media.rawg.io/media/games/d64/d646810b629081cc12aec49ed9f49441.jpg",
   "resident-evil-2-remake-2019": "https://media.rawg.io/media/games/053/053fc543bf488349610f1ae2d0c1b51b.jpg",
@@ -17,7 +19,7 @@ export const posterUrls: Record<string, string> = {
   "resident-evil-outbreak-2003": "https://media.rawg.io/media/games/8e5/8e5ec2f626643c48598c73aeda0ecfa1.jpg",
   "resident-evil-outbreak-file-2-2004": "https://media.rawg.io/media/games/c08/c08580a34bccfdd8be4a4cb19cb0fc6c.jpg",
   "resident-evil-remake-2002": "https://media.rawg.io/media/games/d24/d24ceb45b267f4b69b5d51c36c9a46db.jpg",
-  "resident-evil-requiem-2026": "https://media.rawg.io/media/games/ed6/ed613937e113a4d43fa0db771e527a2f.jpg",
+  "resident-evil-requiem-2026": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/0731e32e73a1311c20a71199f4e4fd78ee9e9411/capsule_616x353.jpg",
   "resident-evil-revelations-2-2015": "https://media.rawg.io/media/games/ea3/ea3228b5c6c749019a9ed42e90a4e7c6.jpg",
   "resident-evil-revelations-2012": "https://media.rawg.io/media/games/89a/89ac2742fcfeba3b95ac94457af766ef.jpg",
   "resident-evil-survivor-2000": "https://media.rawg.io/media/screenshots/de0/de09caf8b0ffbc920526f9bfabe442bd.jpg",
@@ -48,7 +50,7 @@ export const posterUrls: Record<string, string> = {
   "modern-warfare-3-2011": "https://media.rawg.io/media/games/e9c/e9c042d14515eb3ff7cb4db9fe78e435.jpg",
   "modern-warfare-ii-2022": "https://media.rawg.io/media/games/1af/1af8edc7491c6d9d0776fc423d93548d.jpg",
   "modern-warfare-iii-2023": "https://media.rawg.io/media/games/b17/b17ce7ab3187cc3f42d263d9511adac0.jpg",
-  "pirate-yakuza-hawaii-2025": "https://media.rawg.io/media/games/23e/23e3803318123533db02a2fceb3d3e54.jpg",
+  "pirate-yakuza-hawaii-2025": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3061810/library_600x900.jpg",
   "ryu-ga-gotoku-kenzan": "https://media.rawg.io/media/games/ca8/ca81ce07d9e1411f6c97192ff6f61e97.jpg",
   "vanguard-2021": "https://media.rawg.io/media/games/fa8/fa870a46d5e3e8cb1fa0a5e4f798ff2a.jpg",
   "world-at-war-2008": "https://media.rawg.io/media/games/da1/da15524e850ee9791b32973b748e08d5.jpg",

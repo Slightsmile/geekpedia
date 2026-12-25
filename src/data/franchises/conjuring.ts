@@ -21,5 +21,6 @@ export const conjuring: Franchise = {
     { id: "the-conjuring-devil-made-me-do-it", name: "The Conjuring: The Devil Made Me Do It", year: 2021, type: "movie", tier: "essential", runtimeMinutes: 112, releaseOrder: 8, chronoOrder: 9, note: "Concludes the original Warren trilogy. Set in 1981, based on the first US murder case to use a demonic possession defense." },
     { id: "the-nun-2", name: "The Nun II", year: 2023, type: "movie", tier: "optional", runtimeMinutes: 110, releaseOrder: 9, chronoOrder: 2, note: "Nun series. Set in 1956, shortly after the first film — watch it immediately after The Nun for chronological order, despite the five-year release gap." },
     { id: "the-conjuring-last-rites", name: "The Conjuring: Last Rites", year: 2025, type: "movie", tier: "essential", runtimeMinutes: 135, releaseOrder: 10, chronoOrder: 10, note: "Billed as the finale of the main Warren trilogy — released after most watch-order guides for this franchise were written. Set primarily in 1986 (with a 1964 flashback thread), based on the Smurl haunting." },
+    { id: "the-conjuring-first-communion", name: "The Conjuring: First Communion", year: 2027, type: "movie", tier: "optional", runtimeMinutes: 0, releaseOrder: 11, note: "Upcoming installment, scheduled for September 10, 2027.", chronoOrder: 11 },
   ],
 };

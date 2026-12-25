@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <path fill="#f5ece0" d="M0 0h200v300H0z"/>
+  <path fill="#9f202d" d="M12 57h176v6H12zm0 163h176v6H12z"/>
+  <text x="100" fill="#201715" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">
+    <tspan x="100" y="111" font-size="24">THE</tspan>
+    <tspan x="100" y="151" font-size="39">DAILY</tspan>
+    <tspan x="100" y="195" font-size="39">BUGLE</tspan>
+  </text>
+</svg>

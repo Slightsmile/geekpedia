@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
         hostname: "media.rawg.io",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "shared.akamai.steamstatic.com",
+        pathname: "/store_item_assets/steam/apps/**",
+      },
     ],
   },
 };

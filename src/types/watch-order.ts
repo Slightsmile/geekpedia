@@ -21,7 +21,7 @@ export interface Title {
   endYear?: number; // for shows spanning multiple years
   type: MediaType;
   tier: Tier; // essential / recommended / optional — drives Easy vs Deep Dive and filtering
-  runtimeMinutes: number; // total runtime for movies; total series runtime for shows
+  runtimeMinutes: number; // total runtime or estimated campaign length; 0 if unknown or not applicable
   releaseOrder: number; // position in release order
   chronoOrder?: number; // position in in-universe chronological order (if applicable)
   note?: string; // "watch before X for the Yelena arc" style annotation

@@ -21,12 +21,11 @@ const tierMeta: Record<Title["tier"], { label: string; color: string } | null> =
 };
 
 function seasonSummary(seasons: NonNullable<Title["seasons"]>) {
-  if (seasons.length === 1) {
-    const s = seasons[0];
-    return `${s.label}${s.episodes ? ` · ${s.episodes} eps` : ""}`;
-  }
-  const totalEps = seasons.reduce((sum, s) => sum + (s.episodes ?? 0), 0);
-  return `${seasons.length} Seasons${totalEps ? ` · ${totalEps} eps` : ""}`;
+  const label = seasons.length === 1 ? seasons[0].label : `${seasons.length} ${seasons.every((s) => s.label.startsWith("Volume ")) ? "Volumes" : "Seasons"}`;
+  const totalEps = seasons.every((s) => s.episodes !== undefined)
+    ? seasons.reduce((sum, s) => sum + (s.episodes ?? 0), 0)
+    : 0;
+  return `${label}${totalEps ? ` · ${totalEps} eps` : ""}`;
 }
 
 export function TitleCard({
@@ -103,6 +102,7 @@ export function TitleCard({
             </span>
             <span>·</span>
             <span>{title.year}{title.endYear ? `–${title.endYear}` : ""}</span>
+            {title.seasons?.length ? <span>· {seasonSummary(title.seasons)}</span> : null}
             {tierMeta[title.tier] && (
               <span
                 className="rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide"
@@ -176,8 +176,7 @@ export function TitleCard({
           </span>
           <span>·</span>
           <span>{title.year}{title.endYear ? `–${title.endYear}` : ""}</span>
-          <span>·</span>
-          <span>{formatRuntime(title.runtimeMinutes)}</span>
+          {title.runtimeMinutes > 0 && <span>· {formatRuntime(title.runtimeMinutes)}</span>}
           {title.seasons && title.seasons.length > 0 && (
             <>
               <span>·</span>

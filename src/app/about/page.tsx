@@ -37,7 +37,7 @@ export default function AboutPage() {
           no server, nothing leaves your device.
         </p>
         <p>
-          Poster and cover art is sourced from TMDB (The Movie Database) and RAWG (video games),
+          Poster and cover art is sourced from TMDB (The Movie Database), RAWG, and Steam,
           used purely as a visual aid — not redistributed or claimed as original content.
         </p>
         <p>
@@ -51,7 +51,7 @@ export default function AboutPage() {
           >
             Open an issue on GitHub
           </a>{" "}
-          and it'll get looked at. If you find this useful,{" "}
+          and it&apos;ll get looked at. If you find this useful,{" "}
           <a
             href="https://github.com/Slightsmile/geekpedia"
             target="_blank"
@@ -60,7 +60,7 @@ export default function AboutPage() {
           >
             star the repo
           </a>{" "}
-          — it helps more than you'd think.
+          — it helps more than you&apos;d think.
         </p>
         <p>
           Made by{" "}

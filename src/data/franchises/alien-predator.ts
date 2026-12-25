@@ -11,7 +11,7 @@ export const alienPredator: Franchise = {
   hasChronoOrder: true,
   defaultEasyOrder: "release",
   collections: [
-    { slug: "alien", label: "Alien", description: "The Alien side of the universe, Nostromo through Alien: Romulus." },
+    { slug: "alien", label: "Alien", description: "The Alien films and FX’s Alien: Earth." },
     { slug: "predator", label: "Predator", description: "The Predator side of the universe, from Prey through Badlands." },
     { slug: "crossover", label: "AVP Crossover", description: "The Alien vs. Predator films — treated by most fans as a separate, non-canon continuity." },
   ],
@@ -32,6 +32,8 @@ export const alienPredator: Franchise = {
     { id: "prey", name: "Prey", year: 2022, type: "movie", tier: "essential", runtimeMinutes: 100, releaseOrder: 13, chronoOrder: 1, collection: "predator", note: "An excellent Predator prequel and the ideal entry point for the franchise — no prior knowledge required. Set in 1719." },
     { id: "alien-romulus", name: "Alien: Romulus", year: 2024, type: "movie", tier: "essential", runtimeMinutes: 119, releaseOrder: 14, chronoOrder: 13, collection: "alien", note: "A standalone story fitting naturally between Alien and Aliens — watchable without seeing the prequels. Set in 2142." },
     { id: "predator-killer-of-killers", name: "Predator: Killer of Killers", year: 2025, type: "movie", tier: "recommended", runtimeMinutes: 85, releaseOrder: 15, chronoOrder: 2, collection: "predator", note: "An animated anthology spanning multiple historical eras — Viking Age, feudal Japan, and WWII." },
-    { id: "predator-badlands", name: "Predator: Badlands", year: 2025, type: "movie", tier: "recommended", runtimeMinutes: 107, releaseOrder: 16, chronoOrder: 9, collection: "predator", note: "Expands the Predator universe with a new standalone story, set in the far future — separate from the main Predator through-line." },
+    { id: "alien-earth-s1", name: "Alien: Earth (Season 1)", year: 2025, type: "show", tier: "essential", runtimeMinutes: 420, releaseOrder: 15.5, chronoOrder: 11.5, seasons: [{ label: "Season 1", year: 2025, episodes: 8 }], note: "A deep-space research vessel crashes on Earth in 2120, two years before the Nostromo encounters the Xenomorph.", collection: "alien" },
+    { id: "predator-badlands", name: "Predator: Badlands", year: 2025, type: "movie", tier: "recommended", runtimeMinutes: 107, releaseOrder: 16, chronoOrder: 17, collection: "predator", note: "A young Yautja and a Weyland-Yutani synthetic strike an alliance on a hostile world. The story takes place in the far future." },
+    { id: "alien-earth-s2", name: "Alien: Earth (Season 2)", year: 2027, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 18, chronoOrder: 11.6, collection: "alien", seasons: [{ label: "Season 2", year: 2027 }], note: "Renewed FX series. The expected 2027 release has no confirmed premiere date." },
   ],
 };

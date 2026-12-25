@@ -2,7 +2,7 @@ import type { Franchise } from "@/types/watch-order";
 
 export const dcAnimation: Franchise = {
   slug: "dc-animation",
-  name: "DC Animated Movies",
+  name: "DC Animated Movies & Shows",
   shortName: "DC Animation",
   tagline: "Two interconnected animated universes, plus decades of standalone classics.",
   accent: { primary: "#e8963e", secondary: "#0d1321", text: "#0d1321" },
@@ -11,6 +11,7 @@ export const dcAnimation: Franchise = {
   hasChronoOrder: true,
   defaultEasyOrder: "release",
   collections: [
+    { slug: "standalone-shows", label: "Other Animated Shows", description: "Animated series from separate DC continuities." },
     { slug: "new-52", label: "New 52 / DCAMU", description: "The first interconnected animated arc — Justice League: The Flashpoint Paradox through Apokolips War." },
     { slug: "tomorrowverse", label: "Tomorrowverse", description: "The New 52's spiritual successor — Superman: Man of Tomorrow through Crisis on Infinite Earths." },
     { slug: "standalone", label: "Standalone Films", description: "Decades of one-off DC animated films, not tied to a shared continuity." },
@@ -100,7 +101,7 @@ export const dcAnimation: Franchise = {
     { id: "watchmen-chapter-2", name: "Watchmen: Chapter II", year: 2024, type: "movie", tier: "recommended", runtimeMinutes: 92, releaseOrder: 70, chronoOrder: 70, note: "Stand-alone — concludes the Watchmen adaptation.", collection: "standalone" },
     { id: "batman-ninja-vs-yakuza-league", name: "Batman Ninja vs. Yakuza League", year: 2025, type: "movie", tier: "optional", runtimeMinutes: 90, releaseOrder: 71, chronoOrder: 71, note: "Stand-alone — not part of a shared continuity; sequel to Batman Ninja.", collection: "standalone" },
     { id: "aztec-batman-clash-of-empires", name: "Aztec Batman: Clash of Empires", year: 2025, type: "movie", tier: "optional", runtimeMinutes: 79, releaseOrder: 72, chronoOrder: 72, note: "Stand-alone — not part of a shared continuity; reimagines Batman in Aztec-era Mexico.", collection: "standalone" },
-    { id: "batman-knightfall-part-1", name: "Batman: Knightfall, Part 1: Knightfall", year: 2026, type: "movie", tier: "recommended", runtimeMinutes: 90, releaseOrder: 73, chronoOrder: 73, note: "Stand-alone — first installment of a planned trilogy adapting the 1990s Knightfall comic saga (Bane breaks Batman's back), directed by Jeff Wamester. Upcoming: Part 2 and Part 3: KnightsEnd are in development for 2026-2027.", collection: "standalone" },
+    { id: "batman-knightfall-part-1", name: "Batman: Knightfall, Part 1: Knightfall", year: 2026, type: "movie", tier: "recommended", runtimeMinutes: 90, releaseOrder: 73, chronoOrder: 73, note: "First chapter of the animated adaptation of the 1990s comic arc, in which Bane takes on Batman.", collection: "standalone" },
 
     // Batman Unlimited
     { id: "batman-unlimited-monster-mayhem", name: "Batman Unlimited: Monster Mayhem", year: 2015, type: "movie", tier: "optional", runtimeMinutes: 76, releaseOrder: 74, chronoOrder: 74, note: "Direct-to-video Batman Unlimited toyline tie-in series.", collection: "batman-unlimited" },
@@ -172,5 +173,19 @@ export const dcAnimation: Franchise = {
     { id: "dc-showcase-the-phantom-stranger", name: "DC Showcase: The Phantom Stranger", year: 2020, type: "short", tier: "optional", runtimeMinutes: 10, releaseOrder: 126, chronoOrder: 126, note: "Stand-alone short — not part of a shared continuity.", collection: "shorts" },
     { id: "dc-showcase-blue-beetle", name: "DC Showcase: Blue Beetle", year: 2024, type: "short", tier: "optional", runtimeMinutes: 15, releaseOrder: 127, chronoOrder: 127, note: "Stand-alone short — not part of a shared continuity.", collection: "shorts" },
     { id: "dc-shg-super-hero-high", name: "DC Super Hero Girls: Super Hero High", year: 2016, type: "special", tier: "optional", runtimeMinutes: 78, releaseOrder: 128, chronoOrder: 128, note: "Stand-alone TV special — not part of a shared continuity.", collection: "shorts" },
+    { id: "batman-knightfall-part-2", name: "Batman: Knightfall, Part 2: Knightquest", year: 2026, type: "movie", tier: "recommended", runtimeMinutes: 76, releaseOrder: 130, note: "Azrael takes over as Batman after Bruce Wayne's defeat by Bane.", chronoOrder: 73.1, collection: "standalone" },
+    { id: "bat-fam", name: "Bat-Fam", year: 2025, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 130, note: "Damian Wayne and his family return in the follow-up to Merry Little Batman.", chronoOrder: 68.1, collection: "standalone-shows", seasons: [{ label: "Season 1", year: 2025, episodes: 10 }] },
+    { id: "suicide-squad-isekai", name: "Suicide Squad Isekai", year: 2024, type: "show", tier: "optional", runtimeMinutes: 240, releaseOrder: 130, note: "Task Force X is sent to a fantasy world in this anime adaptation.", chronoOrder: 130, collection: "standalone-shows", seasons: [{ label: "Season 1", year: 2024, episodes: 10 }] },
+    { id: "dc-league-super-pets", name: "DC League of Super-Pets", year: 2022, type: "movie", tier: "optional", runtimeMinutes: 105, releaseOrder: 130, note: "Krypto recruits a team of shelter animals to rescue Superman.", chronoOrder: 130, collection: "standalone" },
+    { id: "dc-super-hero-girls-2015", name: "DC Super Hero Girls", year: 2015, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 130, note: "The original web series set at Super Hero High.", chronoOrder: 130, collection: "standalone-shows" },
+    { id: "dc-super-hero-girls-2019", name: "DC Super Hero Girls", year: 2019, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 130, note: "The Lauren Faust reimagining, set at Metropolis High.", chronoOrder: 130, collection: "standalone-shows" },
+    { id: "teen-titans-go-show", name: "Teen Titans Go!", year: 2013, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 130, note: "The comedy series that spun off into Teen Titans Go! To the Movies.", chronoOrder: 130, collection: "standalone-shows" },
+    { id: "batwheels", name: "Batwheels", year: 2022, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 130, note: "Preschool series starring the sentient vehicles of Gotham’s crime fighters.", chronoOrder: 130, collection: "standalone-shows" },
+    { id: "harley-quinn-s5", name: "Harley Quinn (Season 5)", year: 2025, type: "show", tier: "optional", runtimeMinutes: 230, releaseOrder: 130, note: "Harley and Ivy move to Metropolis and cross paths with Brainiac.", chronoOrder: 130, collection: "standalone-shows", seasons: [{ label: "Season 5", year: 2025, episodes: 10 }] },
+    { id: "my-adventures-with-superman-s3", name: "My Adventures with Superman (Season 3)", year: 2026, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 130, note: "Third season of the animated series about Clark, Lois, and Jimmy.", chronoOrder: 130, collection: "standalone-shows", seasons: [{ label: "Season 3", year: 2026 }] },
+    { id: "batman-caped-crusader-s2", name: "Batman: Caped Crusader (Season 2)", year: 2026, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 130, note: "Second season of the noir-inspired Batman series.", chronoOrder: 130, collection: "standalone-shows", seasons: [{ label: "Season 2", year: 2026 }] },
+    { id: "harley-quinn", name: "Harley Quinn", year: 2019, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 129, note: "Harley breaks from the Joker and puts together a crew of her own. Season 5 has its own entry.", chronoOrder: 129, collection: "standalone-shows", seasons: [{ label: "Season 1", year: 2019, episodes: 13 }, { label: "Season 2", year: 2020, episodes: 13 }, { label: "Season 3", year: 2022, episodes: 10 }, { label: "Season 4", year: 2023, episodes: 10 }] },
+    { id: "my-adventures-with-superman", name: "My Adventures with Superman (Seasons 1–2)", year: 2023, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 129, note: "Clark Kent, Lois Lane, and Jimmy Olsen start their careers together at the Daily Planet.", chronoOrder: 129, collection: "standalone-shows", seasons: [{ label: "Season 1", year: 2023, episodes: 10 }, { label: "Season 2", year: 2024, episodes: 10 }] },
+    { id: "batman-caped-crusader", name: "Batman: Caped Crusader (Season 1)", year: 2024, type: "show", tier: "optional", runtimeMinutes: 0, releaseOrder: 129, note: "A noir-inspired Batman series that draws on the character’s early comics.", chronoOrder: 129, collection: "standalone-shows", seasons: [{ label: "Season 1", year: 2024, episodes: 10 }] },
   ],
 };
